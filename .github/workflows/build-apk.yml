@@ -10,9 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Verify zip and extract
+      - name: Extract tibeikin-ai.zip
         run: |
           ls -la
           test -f tibeikin-ai.zip
@@ -44,7 +44,7 @@ jobs:
         run: gradle assembleDebug --stacktrace
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Tibeikin-AI-APK
           path: app/build/outputs/apk/debug/app-debug.apk
